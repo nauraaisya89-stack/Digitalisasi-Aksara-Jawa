@@ -1,0 +1,2 @@
+# Digitalisasi-Aksara-JAwa
+A Javanese Script Digitization System using YOLOv5 and CRNN-CTC
