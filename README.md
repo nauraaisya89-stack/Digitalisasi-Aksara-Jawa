@@ -1,6 +1,6 @@
 # Digitalisasi Aksara Jawa dari Citra Nyata ke Unicode dan Teks Latin
 
-## 1. Deskripsi Proyek
+## 1. Deskripsi 
 
 Proyek ini bertujuan mengembangkan sistem digitalisasi Aksara Jawa dari citra nyata menjadi karakter Unicode dan teks Latin. Sistem menggunakan pendekatan *Object Detection* dan *Text Recognition* untuk mendeteksi serta mengenali karakter Aksara Jawa pada gambar.
 
