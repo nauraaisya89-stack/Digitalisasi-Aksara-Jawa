@@ -1,18 +1,114 @@
-# Digitalisasi-Aksara-Jawa
-A Javanese Script Digitization System using YOLOv5 and CRNN-CTC
-## Dataset Penelitian
+# Digitalisasi Aksara Jawa dari Citra Nyata ke Unicode dan Teks Latin
 
-### 1. Dataset YOLOv5s
-- Nama: Aksara Jawa Augmentation
-- Sumber: Roboflow Universe
-- Link: https://universe.roboflow.com/stikom-cki-nxvnf/aksara-jawa-augmentation
+## 1. Deskripsi Proyek
 
-### 2. Dataset CRNN-CTC
-- Nama: NusaAksara
-- Sumber: Hugging Face
-- Link: https://huggingface.co/datasets/NusaAksara/NusaAksara
+Proyek ini bertujuan mengembangkan sistem digitalisasi Aksara Jawa dari citra nyata menjadi karakter Unicode dan teks Latin. Sistem menggunakan pendekatan *Object Detection* dan *Text Recognition* untuk mendeteksi serta mengenali karakter Aksara Jawa pada gambar.
 
-### 3. Dataset Pengujian
-- Jenis: Citra aksara Jawa nyata
-- Penyimpanan: Google Drive
-- Link: https://drive.google.com/drive/folders/1DkNVgYFj8eiHSMUXWP1I46xt65-x-728?usp=drive_link
+Penelitian ini mengintegrasikan YOLOv5s sebagai model deteksi karakter dan CRNN-CTC sebagai model pengenalan karakter.
+
+## 2. Tujuan Penelitian
+
+- Mendeteksi karakter Aksara Jawa pada citra nyata menggunakan YOLOv5s.
+- Mengenali hasil deteksi karakter menggunakan CRNN.
+- Mengubah hasil pengenalan menjadi representasi Unicode Aksara Jawa.
+- Melakukan transliterasi dari Unicode Aksara Jawa ke teks Latin.
+- Membandingkan hasil CRNN dengan Bilateral Filter dan CRNN Baseline.
+
+## 3. Metodologi
+
+Sistem dikembangkan melalui beberapa tahapan:
+
+1. **Input Citra**  
+   Memasukkan gambar yang mengandung tulisan Aksara Jawa.
+
+2. **Deteksi Karakter (YOLOv5s)**  
+   Mendeteksi dan menentukan lokasi karakter Aksara Jawa pada gambar.
+
+3. **Preprocessing**  
+   Melakukan pemrosesan citra sebelum tahap pengenalan karakter, termasuk penggunaan Bilateral Filter pada salah satu variasi model.
+
+4. **Pengenalan Karakter (CRNN-CTC)**  
+   Mengenali karakter Aksara Jawa dari hasil deteksi menggunakan dua variasi model:
+   - CRNN dengan Bilateral Filter.
+   - CRNN Baseline.
+
+5. **Konversi Unicode dan Transliterasi**  
+   Mengubah hasil pengenalan menjadi Unicode Aksara Jawa dan selanjutnya ke teks Latin menggunakan aturan transliterasi.
+
+## 4. Arsitektur Sistem
+YOLOv5s → Cropping Karakter/Baris → CRNN-CTC → Unicode Aksara Jawa → Transliterasi Latin
+
+## 5. Dataset
+Dataset yang digunakan berasal dari beberapa sumber:
+
+- **Dataset YOLOv5:** Aksara Jawa Augmentation – Roboflow Universe.
+- **Dataset CRNN:** NusaAksara – Hugging Face, dengan pemilihan data berlabel script Jawa.
+- **Dataset Pengujian:** Citra nyata Aksara Jawa yang dikumpulkan untuk pengujian sistem.
+
+Tautan dataset:
+- YOLOv5: https://universe.roboflow.com/stikom-cki-nxvnf/aksara-jawa-augmentation
+- CRNN: https://huggingface.co/datasets/NusaAksara/NusaAksara
+
+## 6. Hasil dan Evaluasi
+### 6.1 Evaluasi YOLOv5s
+Hasil evaluasi model YOLOv5s pada data validasi:
+
+| Metrik | Hasil |
+|---|---:|
+| Precision | 0.908 |
+| Recall | 0.950 |
+| mAP@0.5 | 0.959 |
+| mAP@0.5:0.95 | 0.734 |
+
+### 6.2 Perbandingan Model CRNN
+Pengujian dilakukan terhadap 37 data hasil integrasi.
+
+| Model | Prediksi Terisi | Prediksi Kosong | Persentase Terisi |
+|---|---:|---:|---:|
+| CRNN Bilateral Filter | 36 | 1 | 97.30% |
+| CRNN Baseline | 25 | 12 | 67.57% |
+
+Berdasarkan hasil tersebut, CRNN dengan Bilateral Filter menghasilkan jumlah prediksi tidak kosong yang lebih banyak dibandingkan CRNN Baseline. Hasil ini menunjukkan perbedaan kemampuan kedua model dalam menghasilkan output, bukan perbandingan akurasi pengenalan karakter.
+
+## 7. Struktur Repository
+```text
+digitalisasi-aksara-jawa/
+│
+├── 01_YOLOv5/
+│   └── YOLOV5S.ipynb
+│
+├── 02_CRNN/
+│   ├── crnn_ctc_and_unicode.ipynb
+│   ├── vocab.json
+│   ├── crnn_ctc_best.pth
+│   └── crnn_ctc_baseline_best.pth
+│
+├── 03_Integrasi/
+│   └── notebook_integrasi.ipynb
+│
+├── 04_Evaluasi/
+│   ├── tabel_perbandingan_crnn.xlsx
+│   ├── perbandingan_prediksi_crnn.png
+│   └── hasil_evaluasi_yolo/
+│
+└── README.md
+```
+
+## 8. Teknologi yang Digunakan
+- Python
+- PyTorch
+- YOLOv5
+- CRNN
+- Connectionist Temporal Classification (CTC)
+- OpenCV
+- NumPy
+- Pandas
+- Matplotlib
+- Google Colab
+
+## 9. Catatan
+Repository ini berisi notebook, file pendukung model, serta dokumentasi hasil pengembangan sistem digitalisasi Aksara Jawa. Beberapa file dataset dan bobot model berukuran besar dapat diakses melalui tautan penyimpanan eksternal apabila tidak tersedia langsung di repository.
+
+## 10. Pengembang
+**Proyek Penelitian Digitalisasi Aksara Jawa**
+
