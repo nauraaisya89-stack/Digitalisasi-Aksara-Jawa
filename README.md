@@ -70,7 +70,22 @@ Pengujian dilakukan terhadap 37 data hasil integrasi.
 
 Berdasarkan hasil tersebut, CRNN dengan Bilateral Filter menghasilkan jumlah prediksi tidak kosong yang lebih banyak dibandingkan CRNN Baseline. Hasil ini menunjukkan perbedaan kemampuan kedua model dalam menghasilkan output, bukan perbandingan akurasi pengenalan karakter.
 
-## 7. Teknologi yang Digunakan
+7. Output Penelitian
+Seluruh hasil output dari proses pengembangan dan pengujian sistem digitalisasi Aksara Jawa disimpan dalam Google Drive karena beberapa file memiliki ukuran yang cukup besar.
+
+Output yang tersedia meliputi:
+- Hasil deteksi karakter menggunakan YOLOv5s.
+- Hasil cropping karakter dan baris Aksara Jawa.
+- Hasil pengenalan karakter menggunakan CRNN Bilateral Filter.
+- Hasil pengenalan karakter menggunakan CRNN Baseline.
+- Hasil konversi Unicode Aksara Jawa dan transliterasi Latin.
+- Tabel perbandingan hasil prediksi kedua model.
+- Grafik perbandingan hasil prediksi kedua model.
+
+Link Output Penelitian:
+https://drive.google.com/drive/folders/17jfBk_ta-nTrEIgIpjscs2KPmVt7nQO9?usp=sharing
+
+## 8. Teknologi yang Digunakan
 - Python
 - PyTorch
 - YOLOv5
@@ -82,9 +97,9 @@ Berdasarkan hasil tersebut, CRNN dengan Bilateral Filter menghasilkan jumlah pre
 - Matplotlib
 - Google Colab
 
-## 8. Catatan
+## 9. Catatan
 Repository ini berisi notebook, file pendukung model, serta dokumentasi hasil pengembangan sistem digitalisasi Aksara Jawa. Beberapa file dataset dan bobot model berukuran besar dapat diakses melalui tautan penyimpanan eksternal apabila tidak tersedia langsung di repository.
 
-## 9. Pengembang
+## 10. Pengembang
 **Proyek Penelitian Digitalisasi Aksara Jawa**
 
