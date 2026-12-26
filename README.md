@@ -70,7 +70,7 @@ Pengujian dilakukan terhadap 37 data hasil integrasi.
 
 Berdasarkan hasil tersebut, CRNN dengan Bilateral Filter menghasilkan jumlah prediksi tidak kosong yang lebih banyak dibandingkan CRNN Baseline. Hasil ini menunjukkan perbedaan kemampuan kedua model dalam menghasilkan output, bukan perbandingan akurasi pengenalan karakter.
 
-7. Output Penelitian
+## 7. Output Penelitian
 Seluruh hasil output dari proses pengembangan dan pengujian sistem digitalisasi Aksara Jawa disimpan dalam Google Drive karena beberapa file memiliki ukuran yang cukup besar.
 
 Output yang tersedia meliputi:
