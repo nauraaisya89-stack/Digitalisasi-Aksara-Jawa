@@ -94,7 +94,6 @@ The YOLOv5 detection model uses the **Aksara Jawa Augmentation** dataset obtaine
 The dataset contains annotated Javanese script character images used to train and evaluate the object detection model.
 
 Dataset source:
-
 [Roboflow Universe – Aksara Jawa Augmentation](https://universe.roboflow.com/stikom-cki-nxvnf/aksara-jawa-augmentation)
 
 ### 5.2 CRNN Dataset
@@ -104,7 +103,6 @@ The CRNN recognition model uses the **NusaAksara** dataset available on Hugging 
 The dataset is filtered to select samples labeled with the `jawa` script category. These samples are used to support the training and evaluation of the Javanese script recognition model.
 
 Dataset source:
-
 [Hugging Face – NusaAksara](https://huggingface.co/datasets/NusaAksara/NusaAksara)
 
 ### 5.3 Real-World Testing Images
@@ -175,7 +173,6 @@ The available research outputs include:
 - A visualization of the CRNN prediction output comparison.
 
 **Google Drive – Research Outputs:**
-
 [Access Research Outputs](https://drive.google.com/drive/folders/17jfBk_ta-nTrEIgIpjscs2KPmVt7nQO9?usp=sharing)
 
 ## 8. Technologies and Tools
